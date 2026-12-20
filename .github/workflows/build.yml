@@ -12,7 +12,14 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: maven
-      - run: mvn -B package
+      - name: Build
+        run: |
+          for i in 1 2 3 4 5; do
+            mvn -B package && exit 0
+            echo "Proba $i nieudana, czekam 30 s..."
+            sleep 30
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: Sprawdz
