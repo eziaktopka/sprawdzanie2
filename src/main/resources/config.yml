@@ -1,0 +1,207 @@
+# ============================================
+#   Sprawdz - config (dc.velormc.pl)
+# ============================================
+# Czas bana: s, m, h, d, w  (mozna laczyc, np. 1d12h)   |   "perm" = na zawsze
+
+bany:
+  cheaty:
+    powod: "Wykrycie cheatów"
+    czas: "7d"
+  przyznanie:
+    powod: "Przyznanie się do cheatów"
+    czas: "3d"
+  brak-wspolpracy:
+    powod: "Brak współpracy podczas sprawdzania"
+    czas: "10d"
+  wylogowanie:
+    powod: "Wylogowanie podczas sprawdzania"
+    czas: "10d"
+  xray:
+    powod: "Używanie X-Ray / ESP"
+    czas: "14d"
+  makro:
+    powod: "Używanie makr / autoclickera"
+    czas: "7d"
+  mody:
+    powod: "Zabronione modyfikacje"
+    czas: "7d"
+  bug-abuse:
+    powod: "Wykorzystywanie błędów (bug abuse)"
+    czas: "5d"
+  lagswitch:
+    powod: "Używanie lagswitcha / blinka"
+    czas: "10d"
+
+sprawdzanie:
+  # Czy zamrozic gracza (nie moze sie ruszac) podczas sprawdzania
+  zamroz: true
+  # Czy zablokowac komendy podczas sprawdzania
+  blokuj-komendy: true
+  # Czy gracz jest niesmiertelny podczas sprawdzania
+  niesmiertelny: true
+  # Duzy czerwony napis na srodku ekranu
+  tytul: "&c&lSPRAWDZANIE"
+  podtytul: "&cWejdź na &fdc.velormc.pl &ci czekaj na instrukcje! &4NIE WYLOGOWUJ SIĘ!"
+
+gui:
+  tytul: "&8Sprawdzanie: &c{nick}"
+  # Czy przed banem pokazac okno potwierdzenia (chroni przed przypadkowym banem)
+  potwierdzenie: true
+  # Materialy dekoracji (nazwy z Minecrafta, np. RED_STAINED_GLASS_PANE)
+  ramka: RED_STAINED_GLASS_PANE
+  tlo: BLACK_STAINED_GLASS_PANE
+  separator: ORANGE_STAINED_GLASS_PANE
+
+  przycisk-czysty:
+    slot: 40
+    item: EMERALD_BLOCK
+    nazwa: "&a&lCZYSTY"
+    opis:
+      - "&7Gracz jest czysty."
+      - "&7Zostanie przeteleportowany na spawn."
+      - ""
+      - "&a► Kliknij, aby zakończyć sprawdzanie"
+
+  przycisk-zamknij:
+    slot: 49
+    item: ARROW
+    nazwa: "&c&lZAMKNIJ"
+
+  # Powody banow w GUI. Czas i powod bana bierze z sekcji "bany" (ten sam klucz).
+  # Mozesz zmienic slot (0-53), item, nazwe i opis albo dodac wlasny powod
+  # (pamietaj o dodaniu tego samego klucza w sekcji "bany").
+  powody:
+    cheaty:
+      slot: 11
+      item: DIAMOND_SWORD
+      nazwa: "&c&lCHEATY"
+      opis:
+        - "&7Wykryto cheaty podczas sprawdzania."
+    xray:
+      slot: 12
+      item: DIAMOND_PICKAXE
+      nazwa: "&b&lX-RAY / ESP"
+      opis:
+        - "&7Gracz widzi przez ściany lub rudy."
+    makro:
+      slot: 13
+      item: REPEATER
+      nazwa: "&e&lMAKRO / AUTOCLICKER"
+      opis:
+        - "&7Automatyczne klikanie lub makra."
+    mody:
+      slot: 14
+      item: ANVIL
+      nazwa: "&6&lZABRONIONE MODY"
+      opis:
+        - "&7Modyfikacje dające przewagę."
+    bug-abuse:
+      slot: 15
+      item: SPIDER_EYE
+      nazwa: "&2&lBUG ABUSE"
+      opis:
+        - "&7Wykorzystywanie błędów serwera."
+    przyznanie:
+      slot: 20
+      item: WRITABLE_BOOK
+      nazwa: "&6&lPRZYZNANIE SIĘ"
+      opis:
+        - "&7Gracz przyznał się do cheatów."
+    brak-wspolpracy:
+      slot: 22
+      item: BARRIER
+      nazwa: "&4&lBRAK WSPÓŁPRACY"
+      opis:
+        - "&7Gracz nie chce współpracować."
+    lagswitch:
+      slot: 24
+      item: ENDER_PEARL
+      nazwa: "&5&lLAGSWITCH / BLINK"
+      opis:
+        - "&7Sztuczne lagi lub teleportowanie się."
+
+ban-ekran:
+  - ""
+  - "&4&l&nZOSTAŁEŚ ZBANOWANY!"
+  - "&cPrzez twoje działania zostałeś czasowo zbanowany!"
+  - ""
+  - "&8• &7Przez: &c{admin}"
+  - "&8• &7Data: &c{data}"
+  - "&8• &7Powód: &c{powod}"
+  - "&8• &7Czas trwania: &c&l&n{czas}"
+  - ""
+  - "&eJeśli uważasz, że zostałeś zbanowany bez powodu lub przez przypadek:"
+  - "&f1. &7Zrób screena w minecraft bana &8(&7&oscreenshot musi być czytelny oraz musi być widoczna data&8)&7."
+  - "&f2. &7Wejdź na naszego discorda &b&ndc.velormc.pl&7."
+  - "&f3. &7Stwórz ticket na kanale &a#stwórz-zgłoszenie&7."
+  - "&f4. &7Wyślij tego screena i poczekaj na odpowiedź administracji."
+
+wiadomosci:
+  prefix: "&8[&cSprawdz&8] "
+  brak-uprawnien: "&cNie masz uprawnień."
+  uzycie:
+    - "&7/sprawdz &c<nick> &8- &7teleportuje Cię i gracza na sprawdzanie"
+    - "&7/sprawdz gui &c<nick> &8- &7otwiera menu wyniku sprawdzania"
+    - "&7/sprawdz ustaw miejsce &8- &7ustawia miejsce sprawdzania"
+    - "&7/sprawdz ustaw spawn &8- &7ustawia spawn (dla czystych)"
+    - "&7/sprawdz unban &c<nick> &8- &7zdejmuje bana"
+    - "&7/sprawdz tempban &c<nick> <czas> <powód> &8- &7ban z własnym powodem i czasem"
+    - "&7/sprawdz tempmute &c<nick> <czas> <powód> &8- &7mute z własnym powodem i czasem"
+    - "&7/sprawdz unmute &c<nick> &8- &7zdejmuje mute"
+  tylko-gracz: "&cTa komenda jest tylko dla graczy."
+  ustawiono-miejsce: "&aUstawiono miejsce sprawdzania."
+  ustawiono-spawn: "&aUstawiono spawn dla czystych graczy."
+  brak-miejsca: "&cNajpierw ustaw miejsce: &f/sprawdz ustaw miejsce"
+  brak-spawnu: "&cNajpierw ustaw spawn: &f/sprawdz ustaw spawn"
+  gracz-offline: "&cTen gracz nie jest online."
+  gracz-nieznany: "&cNie znaleziono takiego gracza."
+  sam-siebie: "&cNie możesz sprawdzać samego siebie."
+  juz-sprawdzany: "&cTen gracz jest już sprawdzany."
+  rozpoczeto: "&aRozpoczęto sprawdzanie gracza &f{nick}&a. Wynik wybierzesz: &f/sprawdz gui {nick}"
+  wezwanie: "&c&lZostałeś wezwany na sprawdzanie! &cWejdź na &fdc.velormc.pl &ci NIE WYLOGOWUJ SIĘ!"
+  czysty-admin: "&aGracz &f{nick} &ajest czysty i został przeteleportowany na spawn."
+  czysty-gracz: "&aZostałeś sprawdzony - jesteś czysty! Dziękujemy za współpracę."
+  zbanowano: "&c{nick} &7został zbanowany przez &c{admin} &7za &c{powod} &7na &c{czas}&7."
+  wylogowal: "&c{nick} wylogował się podczas sprawdzania i dostał bana!"
+  unban-ok: "&aOdbanowano gracza &f{nick}&a."
+  unban-brak: "&cTen gracz nie ma bana."
+  unmute-ok: "&aOdmutowano gracza &f{nick}&a."
+  unmute-brak: "&cTen gracz nie ma muta."
+  uzycie-tempban: "&cUżycie: &f/sprawdz tempban <nick> <czas> <powód> &7(np. /sprawdz tempban Janek 7d Cheaty)"
+  uzycie-tempmute: "&cUżycie: &f/sprawdz tempmute <nick> <czas> <powód> &7(np. /sprawdz tempmute Janek 1h Spam)"
+  zly-czas: "&cZły czas! Przykłady: &f30m&c, &f12h&c, &f7d&c, &f1d12h&c, &fperm"
+  mute-blokada: "&c&lMasz muta! &cPowód: &f{powod} &8| &cPozostało: &f{czas}"
+
+# Ogloszenia na czacie (widoczne dla wszystkich) - przy kazdym banie/mucie
+# Placeholdery: {nick} {admin} {powod} {czas}
+ogloszenie-ban:
+  - ""
+  - "&8&m                                                  "
+  - "&4&l[BAN] &c&l{nick} &c&lzostał zbanowany!"
+  - "&c&l Przez: &4&l{admin}"
+  - "&c&l Powód: &4&l{powod}"
+  - "&c&l Czas: &4&l{czas}"
+  - "&8&m                                                  "
+  - ""
+
+ogloszenie-mute:
+  - ""
+  - "&8&m                                                  "
+  - "&4&l[MUTE] &c&l{nick} &c&lzostał wyciszony!"
+  - "&c&l Przez: &4&l{admin}"
+  - "&c&l Powód: &4&l{powod}"
+  - "&c&l Czas: &4&l{czas}"
+  - "&8&m                                                  "
+  - ""
+
+# Komendy zablokowane dla wyciszonych graczy
+mute-zablokowane-komendy:
+  - msg
+  - tell
+  - w
+  - m
+  - r
+  - reply
+  - whisper
+  - me
+  - say
